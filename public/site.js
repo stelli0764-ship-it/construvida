@@ -7,13 +7,27 @@ function toggle(button, open = button.getAttribute('aria-expanded') !== 'true') 
   button.setAttribute('aria-expanded', String(open))
   if (button !== menu) $('#' + button.getAttribute('aria-controls')).hidden = !open
   if (button === menu && !open) toggle(sub, false)
-  if (button === chat && open) toggle(menu, false)
+  if (button === menu && open) {
+    toggle(chat, false)
+    $('#nav a').focus({ preventScroll: true })
+  }
+  if (button === chat) {
+    chat.setAttribute('aria-label', open ? 'Cerrar asistente' : 'Asistente de Vida & Salud')
+    if (open) {
+      toggle(menu, false)
+      $('.chat-top button').focus({ preventScroll: true })
+    }
+  }
 }
 for (const button of [menu, sub, chat]) button.onclick = () => toggle(button)
-document.addEventListener('click', (e) => {
+matchMedia('(max-width: 960px)').onchange = () => toggle(menu, false)
+function closeOutside(e) {
+  if (e.type === 'click' && e.target.closest('#chat a')) toggle(chat, false)
   if (!e.target.closest('.nav-group')) toggle(sub, false)
   if (!e.target.closest('header')) toggle(menu, false)
-})
+}
+document.addEventListener('click', closeOutside)
+document.addEventListener('focusin', closeOutside)
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape' || $('dialog[open]')) return
   const active = [chat, sub, menu].find((b) => b.getAttribute('aria-expanded') === 'true')
