@@ -1,0 +1,5 @@
+{
+  "name": "construvida",
+  "private": true,
+  "scripts": { "build": "node build.mjs", "test": "node build.mjs && node check.mjs" }
+}

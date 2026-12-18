@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict'
+import { readFileSync, existsSync } from 'node:fs'
+
+const read = (path) => readFileSync('dist' + path, 'utf8')
+const pages = new Set([...read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]))
+const titles = new Set()
+for (const url of pages) {
+  const html = read(new URL(url).pathname + 'index.html')
+  assert.equal(html.match(/<h1>/g)?.length, 1, url)
+  assert(html.includes(`rel="canonical" href="${url}"`), url)
+  assert.match(html, /name="description" content="[^"]+"/)
+  const title = html.match(/<title>(.+?)<\/title>/)[1]
+  assert(!titles.has(title), title)
+  titles.add(title)
+  for (const [, href] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+    const { pathname, hash } = new URL(href, url)
+    if (!pathname.endsWith('/')) assert(existsSync('dist' + pathname), href)
+    else {
+      assert(pages.has(new URL(pathname, url).href), href)
+      if (hash) assert(read(pathname + 'index.html').includes(`id="${hash.slice(1)}"`), href)
+    }
+  }
+}
+assert(pages.size >= 13)
+console.log('Enlaces internos, recursos y metadatos verificados.')
