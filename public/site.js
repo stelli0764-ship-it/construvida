@@ -1,0 +1,179 @@
+const $ = (selector) => document.querySelector(selector)
+const all = (selector) => [...document.querySelectorAll(selector)]
+const menu = $('.menu'),
+  sub = $('.nav-group button'),
+  chat = $('[aria-controls=chat]')
+function toggle(button, open = button.getAttribute('aria-expanded') !== 'true') {
+  button.setAttribute('aria-expanded', String(open))
+  if (button !== menu) $('#' + button.getAttribute('aria-controls')).hidden = !open
+  if (button === menu && !open) toggle(sub, false)
+  if (button === chat && open) toggle(menu, false)
+}
+for (const button of [menu, sub, chat]) button.onclick = () => toggle(button)
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.nav-group')) toggle(sub, false)
+  if (!e.target.closest('header')) toggle(menu, false)
+})
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || $('dialog[open]')) return
+  const active = [chat, sub, menu].find((b) => b.getAttribute('aria-expanded') === 'true')
+  if (active) {
+    toggle(active, false)
+    active.focus()
+  }
+})
+const dialog = $('dialog')
+for (const button of all('[data-book]'))
+  button.onclick = () => {
+    toggle(chat, false)
+    toggle(menu, false)
+    dialog.showModal()
+  }
+$('.dismiss').onclick = () => dialog.close()
+dialog.onclick = (e) => {
+  if (e.target === dialog) {
+    const { left, top, bottom, right } = dialog.getBoundingClientRect()
+    if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) dialog.close()
+  }
+}
+const slides = all('.slide')
+for (const button of all('.controls button'))
+  button.onclick = () => {
+    const current = slides.findIndex((s) => !s.hidden)
+    const index = Number(
+      button.dataset.index ?? (current + Number(button.dataset.step) + slides.length) % slides.length,
+    )
+    slides.forEach((slide, i) => (slide.hidden = i !== index))
+    all('[data-index]').forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === index)))
+  }
+const filters = all('[data-filter]')
+if (filters.length) {
+  const search = $('[type=search]')
+  const items = all('[data-category]')
+  const normalize = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').trim()
+  const category = new URLSearchParams(location.search).get('categoria')
+  let active = filters.find((f) => f.dataset.filter === category) || filters[0]
+  function refresh() {
+    const term = normalize(search?.value || '')
+    filters.forEach((f) => f.setAttribute('aria-pressed', String(f === active)))
+    for (const item of items)
+      item.hidden =
+        (active !== filters[0] && item.dataset.category !== active.dataset.filter) ||
+        !normalize(item.textContent).includes(term)
+    const count = items.filter((item) => !item.hidden).length
+    $('.results').textContent = count
+      ? count + (count === 1 ? ' resultado' : ' resultados')
+      : 'Sin resultados. Prueba otra categoría o cambia tu búsqueda.'
+  }
+  for (const button of filters)
+    button.onclick = () => {
+      active = button
+      const url = new URL(location.href)
+      if (active === filters[0]) url.searchParams.delete('categoria')
+      else url.searchParams.set('categoria', active.dataset.filter)
+      history.replaceState(null, '', url)
+      refresh()
+    }
+  if (search) search.oninput = refresh
+  refresh()
+}
+const answers = [
+  [
+    /cita|agend|reserv|turno|valoraci|cancel|reprogram/,
+    'Solicita o cambia tu cita por WhatsApp o al 317 668 0394. Espera la confirmación del equipo.',
+    'Canales de atención',
+    '/contacto/',
+  ],
+  [
+    /ubic|direccion|lleg|donde|mapa|sede/,
+    'Estamos en la Calle 34 # 35-54, barrio El Prado, Bucaramanga.',
+    'Ver mapa',
+    '/contacto/#ubicacion',
+  ],
+  [
+    /horario|abren|abierto|cierran|sabado|domingo/,
+    'El horario está por confirmar. Llama al 317 668 0394 antes de ir.',
+    'Llamar',
+    'tel:+573176680394',
+  ],
+  [
+    /eps|seguro|convenio|particular|precio|cost|valor|tarifa/,
+    'La cobertura y el valor dependen del servicio y de tu entidad. Confirma directamente con la IPS.',
+    'Consultar con la IPS',
+    '/contacto/',
+  ],
+  [
+    /product|catalog|gasas|insumo|venda/,
+    'El catálogo es ilustrativo. Consulta disponibilidad directamente con la IPS.',
+    'Explorar productos',
+    '/productos/',
+  ],
+  [
+    /herida|curacion|ulcera/,
+    'La clínica de heridas ofrece valoración y seguimiento de heridas posquirúrgicas, crónicas y úlceras.',
+    'Clínica de heridas',
+    '/servicios/clinica-de-heridas/',
+  ],
+  [
+    /vih|sida/,
+    'El programa combina atención médica y apoyo emocional. Puedes solicitar una cita sin indicar el motivo.',
+    'Conocer el programa',
+    '/servicios/atencion-integral-vih/',
+  ],
+  [
+    /sexual|\bits\b|prevencion|prueba/,
+    'Puedes consultar en privado sobre prevención, pruebas y atención de ITS.',
+    'Ver salud sexual',
+    '/servicios/salud-sexual/',
+  ],
+  [
+    /servicio|especialidad|atienden/,
+    'Puedes consultar por clínica de heridas, salud sexual y atención integral del VIH.',
+    'Explorar servicios',
+    '/servicios/',
+  ],
+  [
+    /document|llevar|requisito/,
+    'Lleva tu identificación y confirma con la IPS si necesitas orden o autorización.',
+    'Ver preguntas frecuentes',
+    '/contacto/#preguntas',
+  ],
+  [
+    /hola|buenas|gracias/,
+    '¡Con gusto! Elige un tema o pregunta cómo llegar, qué llevar o cómo solicitar una cita.',
+  ],
+]
+const talk = $('.talk')
+function reply(text) {
+  const question = text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+  const [, message, label, href] = answers.find(([regex]) => regex.test(question)) || [
+    null,
+    'Solo respondo dudas generales. Para una consulta personal, habla con la IPS.',
+    'Contactar',
+    '/contacto/',
+  ]
+  const user = document.createElement('p'),
+    bot = document.createElement('p')
+  user.className = 'user'
+  user.textContent = text
+  bot.textContent = message
+  if (href) {
+    const link = document.createElement('a')
+    link.href = href
+    link.textContent = label
+    bot.append(link)
+  }
+  talk.append(user, bot)
+  talk.scrollTop = talk.scrollHeight
+}
+$('#chat form').onsubmit = (e) => {
+  e.preventDefault()
+  const input = $('#chat input')
+  if (input.value.trim()) reply(input.value.trim())
+  input.value = ''
+}
+for (const button of all('.topics button')) button.onclick = () => reply(button.textContent)
+$('.chat-top button').onclick = () => {
+  toggle(chat, false)
+  chat.focus()
+}
