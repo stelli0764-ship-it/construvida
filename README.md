@@ -17,8 +17,8 @@ Importa el repositorio en Vercel. `vercel.json` define el comando de compilació
 
 - `build.mjs` contiene los datos, las páginas y las plantillas. Edita el contenido aquí y ejecuta `npm test`. La carpeta generada `dist` se excluye de Git.
 - `public/site.js` controla el menú, el carrusel, las citas, los filtros y el asistente local. No hay almacenamiento de conversaciones, reservas, pagos ni envío de formularios.
-- `public/site.css` contiene estilos y puntos de quiebre. La tipografía Manrope se sirve localmente bajo la licencia incluida en `public/OFL.txt`.
+- `public/site.css` contiene estilos y puntos de quiebre. Manrope para títulos e Inter para texto y controles se sirven localmente. Sus licencias están en `public/OFL.txt` y `public/OFL-Inter.txt`.
 
 ## Antes de la publicación definitiva
 
-Validar con la IPS los canales, horarios, redes sociales, habilitación, contenidos clínicos, privacidad y catálogo. Sustituir las fotos ilustrativas por material autorizado de la institución. La portada y la imagen de vendaje se generaron para esta demo. El logo, las otras imágenes y los datos institucionales provienen de la [web de referencia](https://construvida-3gu5vkct.manus.space/) y su portafolio. Los botones de cita abren el teléfono o WhatsApp. La confirmación depende de la IPS.
+Validar con la IPS los canales, horarios, redes sociales, habilitación, contenidos clínicos, privacidad y catálogo. Sustituir las fotos ilustrativas por material autorizado de la institución. La portada y la imagen de vendaje se generaron para esta demo. El logo vectorial corresponde a la opción 2 del mini manual de marca de Constructores de Vida & Salud IPS. Las otras imágenes y los datos institucionales provienen de la [web de referencia](https://construvida-3gu5vkct.manus.space/) y su portafolio. Los botones de cita abren el teléfono o WhatsApp. La confirmación depende de la IPS.

@@ -9,7 +9,7 @@ const phone = '317 668 0394'
 const email = 'serviciocliente@ipsconstruvida.com'
 const address = 'Calle 34 # 35-54, El Prado, Bucaramanga'
 const map = 'https://www.google.com/maps?q=' + encodeURIComponent('Calle 34 #35-54, Bucaramanga, Colombia')
-const wa = (msg = 'Hola, quisiera información sobre la atención en Construvida.') =>
+const wa = (msg = 'Hola, quisiera información sobre la atención en la IPS.') =>
   'https://wa.me/573176680394?text=' + encodeURIComponent(msg)
 const external = 'target="_blank" rel="noopener noreferrer"'
 const paths = {
@@ -41,7 +41,7 @@ const icon = (id) =>
     ? '<img class="ico" src="/img/whatsapp.svg" alt="">'
     : `<svg class="ico ${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[id]}"/></svg>`
 const logo =
-  '<a class="logo" href="/"><img src="/img/logo.png" width="208" height="69" alt="Construvida, Constructores de Vida y Salud"></a>'
+  '<a class="logo" href="/"><img src="/img/logo.svg" width="988" height="377" alt="Constructores de Vida &amp; Salud IPS, inicio"></a>'
 const social = ['facebook', 'instagram']
   .map(
     (id) =>
@@ -196,13 +196,13 @@ const header = (url) => `<a class="skip" href="#contenido">Saltar al contenido</
   )}</nav>${book()}<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menú principal">${icon('menu')}${icon('close')}</button></div></header>`
 const footer = `<footer><div class="wrap"><div class="foot-grid">
 <div>${logo}<p>Constructores de Vida y Salud E.U.<br>NIT 900101767-9</p><div class="social">${social} Redes próximamente</div></div>
-<div><b>Construvida</b>${navigation
+<div><b>Nuestra IPS</b>${navigation
   .slice(1)
   .map(([url, name]) => `<a href="${url}">${name}</a>`)
   .join('')}</div>
 <div><b>Servicios</b>${serviceLinks}<a href="/contacto/#preguntas">Preguntas frecuentes</a></div>
 <div><b>Contacto</b><a href="${map}" ${external}>${address}</a><a href="tel:+573176680394">${phone}</a><a href="mailto:${email}">${email}</a><a href="${wa()}" ${external}>WhatsApp ${icon('up')}</a>Horario por confirmar</div>
-</div><div class="fine"><span>© ${new Date().getFullYear()} IPS Construvida</span><a href="/privacidad/">Privacidad y uso del sitio</a></div>
+</div><div class="fine"><span>© ${new Date().getFullYear()} Constructores de Vida &amp; Salud IPS</span><a href="/privacidad/">Privacidad y uso del sitio</a></div>
 <small>Demo informativa · Fotografías ilustrativas. Contenidos, servicios y datos de contacto sujetos a validación de la IPS.</small></div></footer>`
 const commonFAQ = [
   [
@@ -225,11 +225,11 @@ const contact = `<section class="tint" id="ubicacion"><div class="wrap block spl
 <a href="${map}" ${external}>${icon('pin')}${address}</a><a href="tel:+573176680394">${icon('phone')}${phone}</a>
 <a href="mailto:${email}">${icon('mail')}${email}</a><p>${icon('clock')}Horario de atención por confirmar</p>
 <a class="btn" href="${map}" ${external}>Cómo llegar ${icon('up')}</a></div>
-<iframe loading="lazy" referrerpolicy="no-referrer" title="Sede de Construvida en Google Maps" src="${map}&amp;z=17&amp;hl=es&amp;output=embed" allowfullscreen></iframe></div></section>`
+<iframe loading="lazy" referrerpolicy="no-referrer" title="Sede de Vida &amp; Salud IPS en Google Maps" src="${map}&amp;z=17&amp;hl=es&amp;output=embed" allowfullscreen></iframe></div></section>`
 const rowList = (items) =>
   `<div class="rows">${items.map(([name, info], i) => `<div><span>0${i + 1}</span><div><h3>${name}</h3><p>${info}</p></div></div>`).join('')}</div>`
 const cta = `<aside class="wrap block"><div class="cta"><div><h2>¿Hablamos de tu cita?</h2><p>Elige cómo comunicarte con nuestro equipo.</p></div>${book('Solicitar una cita')}</div></aside>`
-const advantages = `<section class="wrap block split about">${pic('equipo', 'Consulta médica con un especialista')}<div>${intro('Somos Construvida', 'Cuidamos de ti en cada consulta')}
+const advantages = `<section class="wrap block split about">${pic('equipo', 'Consulta médica con un especialista')}<div>${intro('Constructores de Vida &amp; Salud', 'Cuidamos de ti en cada consulta')}
 ${rowList([
   ['Trato humano', 'Te escuchamos sin juzgar y resolvemos tus dudas con palabras sencillas.'],
   ['Privacidad', 'Los detalles de tu salud se conversan en consulta, en un espacio de confianza.'],
@@ -243,7 +243,7 @@ const slides = [
   [
     'consulta',
     'Médica escuchando a una paciente en consulta',
-    'IPS Construvida · Bucaramanga',
+    'Vida &amp; Salud IPS · Bucaramanga',
     'Cuidamos tu salud<br> <em>con sentido humano.</em>',
     'Atención especializada en clínica de heridas, salud sexual y VIH, con respeto, cercanía y confidencialidad.',
     '/servicios/',
@@ -259,7 +259,7 @@ const slides = [
     'Conocer servicio',
   ]),
 ]
-const hero = `<section class="hero" aria-label="Atención en Construvida" aria-roledescription="carrusel">
+const hero = `<section class="hero" aria-label="Atención en Vida &amp; Salud IPS" aria-roledescription="carrusel">
 <div aria-live="polite">${slides
   .map(
     (
@@ -287,7 +287,7 @@ ${img ? pic(img, alt, false) : ''}</div></section>`
 const page = (url, title, desc, body, img = 'consulta') => pages.set(url, { title, desc, body, img })
 page(
   '/',
-  'IPS Construvida en Bucaramanga | Clínica de heridas y salud sexual',
+  'Vida &amp; Salud IPS en Bucaramanga | Clínica de heridas y salud sexual',
   'Conoce los servicios de Construvida en Bucaramanga. Clínica de heridas, salud sexual y atención integral del VIH. Solicita tu cita por teléfono o WhatsApp.',
   hero + strip + advantages + contact + faq() + cta,
 )
@@ -299,7 +299,7 @@ page(
   aboutDesc,
   banner(
     'Nuestra institución',
-    'Somos <em>Construvida</em>',
+    'Somos <em>Vida &amp; Salud IPS</em>',
     aboutDesc,
     'sede',
     link('/servicios/', 'Explorar servicios', 'btn'),
@@ -325,14 +325,14 @@ page(
   'sede',
 )
 const servicesDesc =
-  'Conoce las líneas de atención de Construvida y elige el servicio que quieres consultar en Bucaramanga.'
+  'Conoce las líneas de atención de la IPS y elige el servicio que quieres consultar en Bucaramanga.'
 const cards = (items) =>
   `<div class="cards">${items.map((s) => `<a href="${s.url}" ${s.cat ? `data-category="${s.cat}"` : ''}>${pic(s.img, s.alt, false)}<div>${s.cat ? `<small>${s.cat}</small>` : ''}<h2>${s.name}</h2><p>${s.desc}</p><span class="more">${s.cat ? 'Leer artículo' : 'Conocer servicio'} ${icon('arrow')}</span></div></a>`).join('')}</div>`
 page(
   '/servicios/',
   'Servicios médicos en Bucaramanga',
   servicesDesc,
-  banner('IPS Construvida', 'Nuestros servicios', servicesDesc) +
+  banner('Vida &amp; Salud IPS', 'Nuestros servicios', servicesDesc) +
     `<section class="wrap block">${cards(services)}</section>` +
     faq() +
     cta,
@@ -523,7 +523,7 @@ page(
 page(
   '/privacidad/',
   'Privacidad y uso del sitio',
-  'Información sobre el uso de la demo y la privacidad en los canales de contacto de Construvida.',
+  'Información sobre el uso de la demo y la privacidad en los canales de contacto de la IPS.',
   banner(
     'Información institucional',
     'Privacidad y uso del sitio',
@@ -540,22 +540,23 @@ const assistance = `<dialog aria-labelledby="booking">
 <a class="btn outline" href="tel:+573176680394">${icon('phone')}Llamar al ${phone}</a>
 <small>Para proteger tu privacidad, evita enviar historias clínicas, fotos o resultados por mensaje.</small></dialog>
 <div class="floating"><a href="${wa()}" aria-label="Escribir por WhatsApp" ${external}>${icon('wa')}</a>
-<button aria-label="Asistente de Construvida" aria-controls="chat" aria-expanded="false">${icon('chat')}${icon('close')}</button></div>
+<button aria-label="Asistente de Vida &amp; Salud" aria-controls="chat" aria-expanded="false">${icon('chat')}${icon('close')}</button></div>
 <aside id="chat" aria-label="Asistente virtual" hidden>
-<div class="chat-top">${icon('chat')}<div><b>Asistente Construvida</b><small>Respuestas automáticas</small></div><button aria-label="Cerrar chat">${icon('close')}</button></div>
+<div class="chat-top">${icon('chat')}<div><b>Asistente Vida &amp; Salud</b><small>Respuestas automáticas</small></div><button aria-label="Cerrar chat">${icon('close')}</button></div>
 <div class="talk" role="log"><p>¡Hola! ¿En qué te puedo orientar? Evita compartir datos personales o médicos.</p></div>
 <div class="topics">${['Citas', 'Servicios', 'Ubicación', 'Horarios', 'EPS', 'Productos'].map((t) => `<button>${t}</button>`).join('')}</div>
 <form><input type="text" maxlength="120" autocomplete="off" aria-label="Tu pregunta" placeholder="Escribe una pregunta…" required><button aria-label="Enviar pregunta">${icon('arrow')}</button></form></aside>`
 cpSync('public', 'dist', { recursive: true })
 for (const [url, { title, desc, body, img }] of pages) {
   const canonical = origin + url
-  const metaTitle = url === '/' ? title : title + ' | IPS Construvida'
+  const metaTitle = url === '/' ? title : title + ' | Vida &amp; Salud IPS'
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'MedicalClinic',
-    name: 'IPS Construvida',
+    name: 'Constructores de Vida & Salud IPS',
+    alternateName: 'IPS Construvida',
     url: origin + '/',
-    logo: origin + '/img/logo.png',
+    logo: origin + '/img/logo.png?v=2',
     telephone: '+573176680394',
     email,
     address: {
@@ -573,15 +574,16 @@ for (const [url, { title, desc, body, img }] of pages) {
 <html lang="es-CO"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${metaTitle}</title><meta name="description" content="${desc}">
-<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#004c64">
-<link rel="canonical" href="${canonical}"><link rel="icon" href="/img/icon.png">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#153A41">
+<link rel="canonical" href="${canonical}"><link rel="icon" href="/img/icon.png?v=2">
 <meta property="og:title" content="${metaTitle}"><meta property="og:description" content="${desc}">
 <meta property="og:url" content="${canonical}"><meta property="og:image" content="${origin}/img/${img}.webp">
 <meta property="og:locale" content="es_CO"><meta property="og:type" content="${url.startsWith('/blog/') && url != '/blog/' ? 'article' : 'website'}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
+<link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script>
+<link rel="stylesheet" href="/site.css?v=2"><script defer src="/site.js"></script>
 </head><body>${header(url)}<main id="contenido">${body}</main>${footer}${assistance}</body></html>`,
   )
 }
