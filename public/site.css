@@ -89,6 +89,8 @@ img {
   object-fit: cover;
 }
 button,
+textarea,
+select,
 input {
   font: inherit;
   color: inherit;
@@ -285,6 +287,8 @@ header [aria-current]:after {
   line-height: 1.35;
 }
 .btn {
+  max-width: 100%;
+  text-align: center;
   min-height: 54px;
   padding: 14px 26px;
   border: 1.5px solid transparent;
@@ -530,7 +534,7 @@ header .btn {
   margin-top: 25px;
 }
 .about > img,
-.banner img,
+.banner .wrap > img,
 .location iframe {
   width: 100%;
   border-radius: var(--round);
@@ -695,7 +699,7 @@ footer small {
 .banner p {
   max-width: 56ch;
 }
-.banner img {
+.banner .wrap > img {
   aspect-ratio: 1.45;
   object-position: 65% center;
 }
@@ -704,6 +708,108 @@ footer small {
 }
 .banner + .tint {
   background: #FFFFFF;
+}
+.reach .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: clamp(36px, 5vw, 80px);
+}
+.direct h1 em {
+  display: block;
+}
+.direct p {
+  max-width: 43ch;
+}
+.direct .actions {
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.direct .more {
+  font-size: 15px;
+  font-weight: 500;
+}
+#mensaje {
+  min-width: 0;
+  background: white;
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: var(--round);
+  box-shadow: var(--shadow);
+}
+#mensaje h2 {
+  font-size: clamp(26px, 2.2vw, 34px);
+  margin-bottom: 24px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+#mensaje label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+}
+#mensaje label span {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 13px;
+}
+#counter {
+  float: right;
+}
+#mensaje :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  border: 1px solid var(--sage);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font: 400 16px/1.5 Inter, sans-serif;
+  background: white;
+  resize: vertical;
+}
+#mensaje select {
+  height: 50px;
+}
+#mensaje :is(input, select, textarea):focus {
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
+}
+#mensaje :is(input, textarea)::placeholder,
+#mensaje select:invalid {
+  color: var(--muted);
+}
+#mensaje p {
+  font-size: 14px;
+  margin: 16px 0 22px;
+}
+#privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+#privacy .ico {
+  color: var(--teal);
+  margin-top: 2px;
+}
+#mensaje .btn {
+  width: 100%;
+}
+#draft {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--paper);
+  border-radius: 12px;
+  padding: 18px;
+}
+#review .outline {
+  margin-top: 12px;
+}
+#review button {
+  display: block;
+  margin: 20px auto 0;
 }
 .cards {
   display: grid;
@@ -974,6 +1080,37 @@ dialog small {
   height: 42px;
 }
 @media (max-width: 1150px) {
+  .direct .floating {
+    position: static;
+    display: inline-flex;
+    margin-left: 20px;
+  }
+  .direct .floating a {
+    display: none;
+  }
+  .direct .floating button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    height: auto;
+    color: var(--teal);
+    background: transparent;
+    box-shadow: none;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .direct .floating button::after {
+    content: 'Asistente';
+  }
+  .direct .floating .ico {
+    width: 20px;
+    height: 20px;
+  }
+  .direct .btn {
+    padding-inline: 18px;
+    font-size: 15px;
+  }
   .wrap {
     width: 90%;
   }
@@ -1116,7 +1253,7 @@ dialog small {
   .about > img {
     max-height: 390px;
   }
-  .banner img {
+  .banner .wrap > img {
     aspect-ratio: 1;
   }
   .cards:not(.products) {
@@ -1134,6 +1271,20 @@ dialog small {
   }
   .location {
     grid-template-columns: 1fr 1fr;
+  }
+  .reach .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 660px;
+    gap: 26px;
+  }
+  .direct h1 em {
+    display: inline;
+  }
+  .direct p {
+    max-width: 56ch;
+  }
+  .direct .actions {
+    margin: 22px 0 14px;
   }
 }
 @media (max-width: 740px) {
@@ -1297,13 +1448,13 @@ dialog small {
     padding: 24px;
   }
   .about > img,
-  .banner img {
+  .banner .wrap > img {
     aspect-ratio: 1.56;
   }
   .banner h1 {
     font-size: clamp(34px, 8vw, 45px);
   }
-  .banner .actions {
+  .banner.with-img .actions {
     gap: 19px;
     margin-top: 25px;
   }
@@ -1360,7 +1511,26 @@ dialog small {
     padding: 30px 21px;
   }
 }
+@media (max-width: 550px) {
+  .reach {
+    padding-top: 32px;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  #mensaje {
+    padding: 22px 18px;
+  }
+  #mensaje .btn,
+  dialog .btn {
+    padding-inline: 12px;
+    font-size: 15px;
+  }
+}
 @media (max-width: 385px) {
+  .direct .btn {
+    width: 100%;
+  }
   header .btn .ico,
   .slide .outline .ico {
     display: none;

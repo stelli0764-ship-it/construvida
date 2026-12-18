@@ -36,6 +36,38 @@ dialog.onclick = (e) => {
     if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) dialog.close()
   }
 }
+const contactForm = $('#mensaje')
+if (contactForm) {
+  const question = $('#question')
+  const whatsapp = $('#review a.btn')
+  const email = $('#review a.outline')
+  const waBase = whatsapp.href
+  const mailBase = email.href
+
+  question.oninput = () => {
+    $('#counter').textContent = question.value.length + ' / ' + question.maxLength
+    question.setCustomValidity(question.value.trim() ? '' : 'Escribe tu mensaje antes de continuar.')
+  }
+  contactForm.onsubmit = (event) => {
+    event.preventDefault()
+    const name = $('#first-name').value.trim()
+    const reason = $('#reason').value
+    const message = (name ? 'Hola, soy ' + name + '.' : 'Hola.') + '\n' + reason + '\n\n' + question.value.trim()
+    $('#draft').textContent = message
+    const body = encodeURIComponent(message)
+    whatsapp.href = waBase + body
+    email.href = mailBase + '?subject=' + encodeURIComponent(reason) + '&body=' + body
+    $('#compose').hidden = true
+    $('#review').hidden = false
+    $('#review h2').focus()
+  }
+  $('#review button').onclick = () => {
+    $('#review').hidden = true
+    $('#compose').hidden = false
+    question.focus()
+  }
+  contactForm.hidden = false
+}
 const slides = all('.slide')
 for (const button of all('.controls button'))
   button.onclick = () => {
