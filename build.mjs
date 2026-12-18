@@ -506,17 +506,55 @@ for (const p of posts)
   )
 const contactDesc =
   'Solicita una cita por teléfono o WhatsApp y consulta cómo llegar a nuestra sede en El Prado, Bucaramanga.'
+const floating = `<div class="floating"><a href="${wa()}" aria-label="Escribir por WhatsApp" ${external}>${icon('wa')}</a>
+<button aria-label="Asistente de Vida &amp; Salud" aria-controls="chat" aria-expanded="false">${icon('chat')}${icon('close')}</button></div>`
+const contactForm = `<form id="mensaje" aria-label="Contacto" hidden>
+  <div id="compose">
+    <h2>Escríbenos</h2>
+    <div class="fields">
+      <label>Nombre <span>(opcional)</span>
+        <input id="first-name" autocomplete="given-name" maxlength="50" placeholder="Tu nombre">
+      </label>
+      <label>Motivo de contacto
+        <select id="reason" required>
+          <option value="">Elige un motivo</option>
+          <option>Citas</option><option>Horarios</option><option>Convenios</option><option>Tarifas</option>
+          <option>Productos</option><option>Información</option><option>Sugerencias</option>
+        </select>
+      </label>
+    </div>
+    <label for="question">Mensaje <span id="counter" aria-hidden="true">0 / 400</span></label>
+    <textarea id="question" placeholder="¿En qué podemos ayudarte?" rows="4" maxlength="400" required aria-describedby="privacy"></textarea>
+    <p id="privacy">${icon('shield')}Evita incluir datos médicos, documentos o resultados de exámenes.</p>
+    <button class="btn" type="submit">Revisar mensaje ${icon('arrow')}</button>
+  </div>
+  <div id="review" hidden>
+    <h2 tabindex="-1">Revisa tu mensaje</h2>
+    <p id="draft"></p>
+    <p>Elige dónde abrir el borrador. El mensaje solo se envía cuando lo confirmes en la aplicación.</p>
+    <a class="btn" href="${wa('')}" ${external}>${icon('wa')}Abrir WhatsApp</a>
+    <a class="btn outline" href="mailto:${email}">${icon('mail')}Abrir correo</a>
+    <button type="button" class="more">Editar mensaje</button>
+  </div>
+</form>`
 page(
   '/contacto/',
   'Contacto y citas en Bucaramanga',
   contactDesc,
-  banner(
-    'Contacto',
-    'Estamos para escucharte',
-    contactDesc,
-    null,
-    `<a class="btn" href="${wa('Hola, me gustaría solicitar una cita.')}" ${external}>${icon('wa')}Escribir por WhatsApp</a><a class="btn outline" href="tel:+573176680394">${icon('phone')}Llamar</a>`,
-  ) +
+  `<section class="banner reach"><div class="wrap">
+    <div class="direct">
+      <div class="label">${icon('pulse')}Contacto</div>
+      <h1>Estamos para <em>escucharte</em></h1>
+      <p>¿Tienes dudas sobre una cita, nuestros servicios o los convenios con tu EPS? Nuestro equipo te orienta.</p>
+      <div class="actions">
+        <a class="btn" href="${wa()}" ${external}>${icon('wa')}Escribir por WhatsApp</a>
+        <a class="btn outline" href="tel:+573176680394">${icon('phone')}Llamar</a>
+      </div>
+      <a class="more" href="#ubicacion">${icon('pin')}Ver ubicación</a>
+      ${floating}
+    </div>
+    ${contactForm}
+  </div></section>` +
     contact +
     faq(),
 )
@@ -539,8 +577,6 @@ const assistance = `<dialog aria-labelledby="booking">
 <a class="btn" href="${wa('Hola, me gustaría solicitar una cita. ¿Qué horarios tienen disponibles?')}" ${external}>${icon('wa')}Escribir por WhatsApp</a>
 <a class="btn outline" href="tel:+573176680394">${icon('phone')}Llamar al ${phone}</a>
 <small>Para proteger tu privacidad, evita enviar historias clínicas, fotos o resultados por mensaje.</small></dialog>
-<div class="floating"><a href="${wa()}" aria-label="Escribir por WhatsApp" ${external}>${icon('wa')}</a>
-<button aria-label="Asistente de Vida &amp; Salud" aria-controls="chat" aria-expanded="false">${icon('chat')}${icon('close')}</button></div>
 <aside id="chat" aria-label="Asistente virtual" hidden>
 <div class="chat-top">${icon('chat')}<div><b>Asistente Vida &amp; Salud</b><small>Respuestas automáticas</small></div><button aria-label="Cerrar chat">${icon('close')}</button></div>
 <div class="talk" role="log"><p>¡Hola! ¿En qué te puedo orientar? Evita compartir datos personales o médicos.</p></div>
@@ -583,8 +619,8 @@ for (const [url, { title, desc, body, img }] of pages) {
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=2"><script defer src="/site.js"></script>
-</head><body>${header(url)}<main id="contenido">${body}</main>${footer}${assistance}</body></html>`,
+<link rel="stylesheet" href="/site.css?v=3"><script defer src="/site.js?v=3"></script>
+</head><body>${header(url)}<main id="contenido">${body}</main>${footer}${url === '/contacto/' ? '' : floating}${assistance}</body></html>`,
   )
 }
 writeFileSync(

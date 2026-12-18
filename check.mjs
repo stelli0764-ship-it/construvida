@@ -22,4 +22,8 @@ for (const url of pages) {
   }
 }
 assert(pages.size >= 13)
+const contact = read('/contacto/index.html')
+assert.match(contact, /<form id="mensaje"[^>]*>[\s\S]*<textarea id="question"[^>]*required/)
+assert.match(contact, /id="review" hidden>[\s\S]*href="https:\/\/wa.me\/573176680394\?text="[\s\S]*href="mailto:serviciocliente@ipsconstruvida.com"/)
+assert.equal(contact.match(/aria-controls="chat"/g)?.length, 1)
 console.log('Enlaces internos, recursos y metadatos verificados.')
