@@ -220,7 +220,7 @@ const commonFAQ = [
   ['¿Dónde están ubicados?', `Estamos en la ${address}. Confirma el horario antes de desplazarte.`],
 ]
 const faq = (questions = commonFAQ) =>
-  `<section class="wrap block split faq" id="preguntas"><div>${intro('Resolvemos tus dudas', 'Preguntas frecuentes')}${link('/contacto/', 'Contactar a la IPS')}</div><div>${questions.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`
+  `<section class="wrap block split faq" id="preguntas"><div>${intro('Resolvemos tus dudas', 'Preguntas frecuentes')}${link('/contacto/#mensaje', 'Contactar a la IPS')}</div><div>${questions.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`
 const contact = `<section class="tint" id="ubicacion"><div class="wrap block split location"><div>${intro('Visítanos', 'Nuestra sede en Bucaramanga')}
 <a href="${map}" ${external}>${icon('pin')}${address}</a><a href="tel:+573176680394">${icon('phone')}${phone}</a>
 <a href="mailto:${email}">${icon('mail')}${email}</a><p>${icon('clock')}Horario de atención por confirmar</p>
@@ -256,7 +256,7 @@ const slides = [
     s.title.replace(' <em>', '<br><em>'),
     s.desc,
     s.url,
-    'Conocer servicio',
+    'Ver servicio',
   ]),
 ]
 const hero = `<section class="hero" aria-label="Atención en Vida &amp; Salud IPS" aria-roledescription="carrusel">
@@ -299,7 +299,7 @@ page(
   aboutDesc,
   banner(
     'Nuestra institución',
-    'Somos <em>Vida &amp; Salud IPS</em>',
+    'Somos<br><em>Vida &amp; Salud IPS</em>',
     aboutDesc,
     'sede',
     link('/servicios/', 'Explorar servicios', 'btn'),
@@ -619,7 +619,7 @@ for (const [url, { title, desc, body, img }] of pages) {
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=3"><script defer src="/site.js?v=3"></script>
+<link rel="stylesheet" href="/site.css?v=4"><script defer src="/site.js?v=4"></script>
 </head><body>${header(url)}<main id="contenido">${body}</main>${footer}${url === '/contacto/' ? '' : floating}${assistance}</body></html>`,
   )
 }

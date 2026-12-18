@@ -12,6 +12,9 @@ for (const url of pages) {
   const title = html.match(/<title>(.+?)<\/title>/)[1]
   assert(!titles.has(title), title)
   titles.add(title)
+  for (const [, id] of html.matchAll(/aria-controls="([^"]+)"/g)) {
+    assert.equal(html.split(`id="${id}"`).length, 2, `${url} #${id}`)
+  }
   for (const [, href] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const { pathname, hash } = new URL(href, url)
     if (!pathname.endsWith('/')) assert(existsSync('dist' + pathname), href)
