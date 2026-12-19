@@ -149,6 +149,12 @@ const answers = [
     '/contacto/',
   ],
   [
+    /medicamento|farmac|medicinas\b|dispensaci/,
+    'Para consultar disponibilidad, documentos y puntos de entrega, comunícate con la IPS. Evita enviar fórmulas por el chat.',
+    'Ver medicamentos',
+    '/servicios/medicamentos/',
+  ],
+  [
     /product|catalog|gasas|insumo|venda/,
     'El catálogo es ilustrativo. Consulta disponibilidad directamente con la IPS.',
     'Explorar productos',
@@ -161,10 +167,10 @@ const answers = [
     '/servicios/clinica-de-heridas/',
   ],
   [
-    /vih|sida/,
-    'El programa combina atención médica y apoyo emocional. Puedes solicitar una cita sin indicar el motivo.',
-    'Conocer el programa',
-    '/servicios/atencion-integral-vih/',
+    /\b(vih|vhi|sida)\b/,
+    'En Salud sexual encontrarás atención integral del VIH, con consulta de infectología y seguimiento médico. Puedes pedir cita sin indicar el motivo.',
+    'Ver atención del VIH',
+    '/servicios/salud-sexual/#atencion-vih',
   ],
   [
     /sexual|\bits\b|prevencion|prueba/,
@@ -174,7 +180,7 @@ const answers = [
   ],
   [
     /servicio|especialidad|atienden/,
-    'Puedes consultar por clínica de heridas, salud sexual y atención integral del VIH.',
+    'Puedes consultar por clínica de heridas, salud sexual y medicamentos.',
     'Explorar servicios',
     '/servicios/',
   ],
