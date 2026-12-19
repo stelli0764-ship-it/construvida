@@ -87,6 +87,7 @@ a {
 img {
   display: block;
   max-width: 100%;
+  height: auto;
   object-fit: cover;
 }
 button,
@@ -397,6 +398,9 @@ header .btn {
   /* Las tres diapositivas reservan la misma altura al cambiar de contenido. */
   display: block !important;
   visibility: hidden;
+}
+.slide[hidden] > img {
+  display: none;
 }
 .slide h1,
 .slide h2 {
@@ -1424,6 +1428,7 @@ dialog small {
   }
   .slide[hidden] {
     display: flex !important;
+    padding-bottom: clamp(260px, 66vw, 345px);
   }
   .slide .wrap {
     min-height: 300px;

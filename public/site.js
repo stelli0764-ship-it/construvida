@@ -224,6 +224,19 @@ $('.chat-top button').onclick = () => {
   chat.focus()
 }
 
+const mapFrame = $('.location iframe[data-src]')
+if (mapFrame) {
+  const loadMap = () => (mapFrame.src = mapFrame.dataset.src)
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      loadMap()
+    }, { rootMargin: '180px' })
+    observer.observe(mapFrame)
+  } else loadMap()
+}
+
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')
 if (motion.matches && 'IntersectionObserver' in window && Element.prototype.animate) {
   const dock = $('body > .floating')
