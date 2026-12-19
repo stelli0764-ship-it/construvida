@@ -223,3 +223,24 @@ $('.chat-top button').onclick = () => {
   toggle(chat, false)
   chat.focus()
 }
+
+const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+if (motion.matches && 'IntersectionObserver' in window && Element.prototype.animate) {
+  const dock = $('body > .floating')
+  const inset = dock?.offsetWidth === document.documentElement.clientWidth ? dock.offsetHeight : 0
+  const reveal = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting, boundingClientRect } of entries) {
+      if (!isIntersecting) continue
+      reveal.unobserve(target)
+      // Evita animar el contenido que ya se está leyendo tras un salto o un cambio de foco.
+      if (!motion.matches || boundingClientRect.top < innerHeight * 0.6 || target.matches(':focus-within')) continue
+      target.animate(
+        [{ opacity: 0.4, translate: '0 10px' }, { opacity: 1, translate: '0 0' }],
+        { duration: 340, easing: 'ease-out' },
+      )
+    }
+  }, { rootMargin: `0px 0px -${inset}px` })
+  for (const item of all('main .split > *, .cards > *, .cta')) {
+    if (item.getBoundingClientRect().top >= innerHeight - inset) reveal.observe(item)
+  }
+}
