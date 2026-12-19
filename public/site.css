@@ -18,6 +18,7 @@
   --muted: #516B70;
   --shadow: 0 14px 38px #153A411C;
   --round: 22px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 * {
   box-sizing: border-box;
@@ -299,7 +300,6 @@ header [aria-current]:after {
 }
 .btn:hover {
   background: var(--ink);
-  transform: translateY(-2px);
 }
 header .btn {
   min-height: 46px;
@@ -324,11 +324,19 @@ header .btn {
 .btn .arrow {
   transition: transform 0.25s;
 }
-.more:hover .ico,
-.cards a:hover .arrow,
-.strip a:hover .arrow,
-.btn:hover .arrow {
-  transform: translateX(5px);
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .cards > a:hover {
+    transform: translateY(-3px);
+  }
+  .more:hover .ico,
+  .cards a:hover .arrow,
+  .strip a:hover .arrow,
+  .btn:hover .arrow {
+    transform: translateX(4px);
+  }
 }
 .actions {
   gap: 15px;
@@ -389,15 +397,6 @@ header .btn {
   /* Las tres diapositivas reservan la misma altura al cambiar de contenido. */
   display: block !important;
   visibility: hidden;
-}
-.slide:not([hidden]) .wrap {
-  animation: appear 0.42s ease-out;
-}
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
 }
 .slide h1,
 .slide h2 {
@@ -841,7 +840,6 @@ footer small {
   flex-direction: column;
 }
 .cards > a:hover {
-  transform: translateY(-4px);
   box-shadow: var(--shadow);
 }
 @media (min-width: 741px) {
@@ -1031,7 +1029,7 @@ dialog small {
 .floating:has([aria-expanded='true']) a {
   display: none;
 }
-@media (min-width: 1151px) {
+@media (min-width: 1151px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .floating > *:hover {
     transform: translateY(-3px);
   }
@@ -1707,6 +1705,58 @@ dialog small {
   }
   .topics button {
     flex: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes trace {
+    from {
+      stroke-dashoffset: 52;
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(var(--entry-y, 6px));
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  :is(.hero, .banner) .pulse path {
+    stroke-dasharray: 52;
+    animation: trace 650ms ease-out;
+  }
+  .slide:not([hidden]) .wrap {
+    animation: appear 280ms var(--ease-out);
+  }
+  [data-index]::before {
+    transition: width 180ms var(--ease-out), background-color 180ms;
+  }
+  .nav-group .down {
+    transition: transform 180ms var(--ease-out);
+  }
+  #sub,
+  header:has(.menu[aria-expanded='true']) nav {
+    --entry-y: -5px;
+    animation: appear 180ms var(--ease-out);
+  }
+  dialog[open],
+  #chat,
+  #review {
+    animation: appear 220ms var(--ease-out);
+  }
+  dialog::backdrop,
+  details[open] p,
+  .talk p {
+    animation: fade 160ms ease-out;
+  }
+  .btn:active,
+  .filters button:active,
+  .topics button:active {
+    transform: scale(0.98);
+    transition-duration: 100ms;
   }
 }
 @media (prefers-reduced-motion: reduce) {
