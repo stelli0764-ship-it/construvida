@@ -4,11 +4,26 @@ import { readFileSync, existsSync } from 'node:fs'
 const read = (path) => readFileSync('dist' + path, 'utf8')
 const pages = new Set([...read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]))
 const titles = new Set()
+const descriptions = new Set()
 for (const url of pages) {
   const html = read(new URL(url).pathname + 'index.html')
   assert.equal(html.match(/<h1>/g)?.length, 1, url)
   assert(html.includes(`rel="canonical" href="${url}"`), url)
-  assert.match(html, /name="description" content="[^"]+"/)
+  const description = html.match(/name="description" content="([^"]+)"/)?.[1]
+  assert(description && !descriptions.has(description), url)
+  descriptions.add(description)
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph']
+  assert(graph.some((item) => item['@type'] === 'MedicalClinic'), url)
+  const [, section, detail] = new URL(url).pathname.split('/')
+  if (detail) {
+    const type = section === 'blog' ? 'BlogPosting' : 'Service'
+    assert(graph.some((item) => item['@type'] === type && item.url === url), url)
+    assert.equal(graph.find((item) => item['@type'] === 'BreadcrumbList').itemListElement.at(-1).item, url)
+  }
+  for (const [, sources] of html.matchAll(/srcset="([^"]+)"/g)) {
+    for (const src of sources.split(', ')) assert(existsSync('dist' + src.split(' ')[0]), src)
+  }
+  assert.doesNotMatch(html, /<img [^>]*\.webp[^>]*alt="(?:undefined)?"/)
   const title = html.match(/<title>(.+?)<\/title>/)[1]
   assert(!titles.has(title), title)
   titles.add(title)

@@ -51,8 +51,13 @@ const social = ['facebook', 'instagram']
 const book = (label = 'Solicitar cita') =>
   `<button type="button" class="btn" data-book>${icon('calendar')}${label}</button>`
 const link = (url, label, style = 'more') => `<a class="${style}" href="${url}">${label} ${icon('arrow')}</a>`
-const pic = (img, alt = '', lazy = true) =>
-  `<img src="/img/${img}.webp" alt="${alt}" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}>`
+const pic = (img, alt, lazy = true, sizes = '(max-width: 740px) 90vw, min(46vw, 600px)') => {
+  const product = typeof img === 'number'
+  const width = product ? 1000 : ['consulta', 'heridas'].includes(img) ? 1672 : 1680
+  const small = product ? 512 : 840
+  if (product) sizes = '(max-width: 600px) 28vw, (max-width: 900px) 44vw, 310px'
+  return `<img src="/img/${img}.webp" srcset="/img/${img}-${small}.webp ${small}w, /img/${img}.webp ${width}w" sizes="${sizes}" width="${width}" height="${product ? 1000 : width === 1672 ? 941 : 945}" alt="${alt}" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}>`
+}
 const intro = (tag, title, lead = '') =>
   `<div class="label">${icon('pulse')}${tag}</div><h2>${title}</h2>${lead ? `<p>${lead}</p>` : ''}`
 const services = [
@@ -225,7 +230,7 @@ const contact = `<section class="tint" id="ubicacion"><div class="wrap block spl
 <a href="${map}" ${external}>${icon('pin')}${address}</a><a href="tel:+573176680394">${icon('phone')}${phone}</a>
 <a href="mailto:${email}">${icon('mail')}${email}</a><p>${icon('clock')}Horario de atención por confirmar</p>
 <a class="btn" href="${map}" ${external}>Cómo llegar ${icon('up')}</a></div>
-<iframe loading="lazy" referrerpolicy="no-referrer" title="Sede de Vida &amp; Salud IPS en Google Maps" src="${map}&amp;z=17&amp;hl=es&amp;output=embed" allowfullscreen></iframe></div></section>`
+<iframe loading="lazy" referrerpolicy="no-referrer" title="Sede de Vida &amp; Salud IPS en Google Maps" data-src="${map}&amp;z=17&amp;hl=es&amp;output=embed" allowfullscreen></iframe></div></section>`
 const rowList = (items) =>
   `<div class="rows">${items.map(([name, info], i) => `<div><span>0${i + 1}</span><div><h3>${name}</h3><p>${info}</p></div></div>`).join('')}</div>`
 const cta = `<aside class="wrap block"><div class="cta"><div><h2>¿Hablamos de tu cita?</h2><p>Elige cómo comunicarte con nuestro equipo.</p></div>${book('Solicitar una cita')}</div></aside>`
@@ -265,7 +270,7 @@ const hero = `<section class="hero" aria-label="Atención en Vida &amp; Salud IP
     (
       [img, alt, tag, title, desc, url, label],
       i,
-    ) => `<div class="slide" ${i ? 'hidden' : ''}>${pic(img, alt, !!i)}
+    ) => `<div class="slide" ${i ? 'hidden' : ''}>${pic(img, alt, !!i, '(max-width: 740px) 100vw, max(71vw, 960px)')}
 <div class="wrap"><div class="label">${icon('pulse')}${tag}</div><${i ? 'h2' : 'h1'}>${title}</${i ? 'h2' : 'h1'}><p>${desc}</p>
 <div class="actions">${book('Solicitar una cita')}${link(url, label, 'btn outline')}</div></div></div>`,
   )
@@ -287,7 +292,7 @@ ${img ? pic(img, alt, false) : ''}</div></section>`
 const page = (url, title, desc, body, img = 'consulta') => pages.set(url, { title, desc, body, img })
 page(
   '/',
-  'Vida &amp; Salud IPS en Bucaramanga | Clínica de heridas y salud sexual',
+  'IPS Construvida en Bucaramanga | Heridas, salud sexual y VIH',
   'Conoce los servicios de Construvida en Bucaramanga. Clínica de heridas, salud sexual y atención integral del VIH. Solicita tu cita por teléfono o WhatsApp.',
   hero + strip + advantages + contact + faq() + cta,
 )
@@ -295,7 +300,7 @@ const aboutDesc =
   'Somos Constructores de Vida y Salud, una IPS privada de Bucaramanga dedicada a la atención de personas con enfermedades crónicas e infecciosas.'
 page(
   '/nosotros/',
-  'Nosotros | Constructores de Vida y Salud',
+  'Quiénes somos en Construvida',
   aboutDesc,
   banner(
     'Nuestra institución',
@@ -327,7 +332,7 @@ page(
 const servicesDesc =
   'Conoce las líneas de atención de la IPS y elige el servicio que quieres consultar en Bucaramanga.'
 const cards = (items) =>
-  `<div class="cards">${items.map((s) => `<a href="${s.url}" ${s.cat ? `data-category="${s.cat}"` : ''}>${pic(s.img, s.alt, false)}<div>${s.cat ? `<small>${s.cat}</small>` : ''}<h2>${s.name}</h2><p>${s.desc}</p><span class="more">${s.cat ? 'Leer artículo' : 'Conocer servicio'} ${icon('arrow')}</span></div></a>`).join('')}</div>`
+  `<div class="cards">${items.map((s, i) => `<a href="${s.url}" ${s.cat ? `data-category="${s.cat}"` : ''}>${pic(s.img, s.alt || s.related.alt, i > 0, '(max-width: 740px) 90vw, min(30vw, 400px)')}<div>${s.cat ? `<small>${s.cat}</small>` : ''}<h2>${s.name}</h2><p>${s.desc}</p><span class="more">${s.cat ? 'Leer artículo' : 'Conocer servicio'} ${icon('arrow')}</span></div></a>`).join('')}</div>`
 page(
   '/servicios/',
   'Servicios médicos en Bucaramanga',
@@ -421,6 +426,7 @@ const posts = [
     img: 'heridas',
     cat: 'Heridas',
     desc: 'Una guía para organizar tus documentos y las preguntas que quieres resolver con el equipo.',
+    meta: 'Prepara tu primera consulta de heridas. Revisa qué documentos llevar y qué preguntar sobre las curaciones y los controles.',
     sections: [
       [
         'Antes de salir',
@@ -443,6 +449,7 @@ const posts = [
     img: 'orientacion',
     cat: 'Salud sexual',
     desc: 'Qué conversar con el profesional para tomar decisiones informadas sobre tu salud sexual.',
+    meta: 'Preguntas para hablar con tu profesional de salud sobre las pruebas de ITS, el momento de realizarlas y la entrega de resultados.',
     sections: [
       [
         'Un espacio para tus preguntas',
@@ -466,6 +473,7 @@ const posts = [
     img: 'equipo',
     cat: 'Bienestar',
     desc: 'Ideas para hablar con tu equipo y elegir a quién involucrar en tu proceso de atención.',
+    meta: 'Cómo elegir una red de apoyo durante la atención del VIH, organizar los controles y decidir qué información compartir.',
     sections: [
       [
         'Tú eliges a quién contarle',
@@ -497,8 +505,8 @@ for (const p of posts)
   page(
     p.url,
     p.name,
-    p.desc,
-    banner(p.cat, p.name, p.desc, p.img, link('/blog/', 'Todos los artículos')) +
+    p.meta,
+    banner(p.cat, p.name, p.desc, p.img, link('/blog/', 'Todos los artículos'), p.related.alt) +
       `<article class="wrap block prose">${p.sections.map(([title, body]) => `<h2>${title}</h2><p>${body}</p>`).join('')}
  ${p.source ? `<a class="more" href="https://www.who.int/es/news-room/fact-sheets/detail/${p.source}" ${external}>Más información en la OMS ${icon('up')}</a>` : ''}
  <p class="notice">Artículo de muestra pendiente de revisión clínica. No sustituye una consulta profesional.</p>${link(p.related.url, p.related.name)}</article>`,
@@ -586,8 +594,11 @@ cpSync('public', 'dist', { recursive: true })
 for (const [url, { title, desc, body, img }] of pages) {
   const canonical = origin + url
   const metaTitle = url === '/' ? title : title + ' | Vida &amp; Salud IPS'
-  const schema = {
-    '@context': 'https://schema.org',
+  const image = origin + '/img/' + img + '.webp'
+  const service = services.find((s) => s.url === url)
+  const post = posts.find((p) => p.url === url)
+  const clinic = {
+    '@id': origin + '/#ips',
     '@type': 'MedicalClinic',
     name: 'Constructores de Vida & Salud IPS',
     alternateName: 'IPS Construvida',
@@ -603,6 +614,25 @@ for (const [url, { title, desc, body, img }] of pages) {
       addressCountry: 'CO',
     },
   }
+  const graph = [clinic]
+  if (service || post) {
+    const parent = service ? '/servicios/' : '/blog/'
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: origin + '/' },
+        { '@type': 'ListItem', position: 2, name: service ? 'Servicios' : 'Blog', item: origin + parent },
+        { '@type': 'ListItem', position: 3, name: (service || post).name, item: canonical },
+      ],
+    }, {
+      url: canonical,
+      description: desc,
+      image,
+      ...(service
+        ? { '@type': 'Service', name: service.name, provider: { '@id': clinic['@id'] } }
+        : { '@type': 'BlogPosting', headline: post.name, inLanguage: 'es-CO', mainEntityOfPage: canonical }),
+    })
+  }
   mkdirSync('dist' + url, { recursive: true })
   writeFileSync(
     'dist' + url + 'index.html',
@@ -613,13 +643,13 @@ for (const [url, { title, desc, body, img }] of pages) {
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#153A41">
 <link rel="canonical" href="${canonical}"><link rel="icon" href="/img/icon.png?v=2">
 <meta property="og:title" content="${metaTitle}"><meta property="og:description" content="${desc}">
-<meta property="og:url" content="${canonical}"><meta property="og:image" content="${origin}/img/${img}.webp">
-<meta property="og:locale" content="es_CO"><meta property="og:type" content="${url.startsWith('/blog/') && url != '/blog/' ? 'article' : 'website'}">
+<meta property="og:url" content="${canonical}"><meta property="og:image" content="${image}">
+<meta property="og:locale" content="es_CO"><meta property="og:type" content="${post ? 'article' : 'website'}">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify(schema)}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>
 <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=4"><script defer src="/site.js?v=4"></script>
+<link rel="stylesheet" href="/site.css?v=5"><script defer src="/site.js?v=5"></script>
 </head><body>${header(url)}<main id="contenido">${body}</main>${footer}${url === '/contacto/' ? '' : floating}${assistance}</body></html>`,
   )
 }
