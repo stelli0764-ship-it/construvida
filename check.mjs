@@ -7,6 +7,7 @@ const titles = new Set()
 const descriptions = new Set()
 for (const url of pages) {
   const html = read(new URL(url).pathname + 'index.html')
+  assert.doesNotMatch(html, /psicolog|apoyo emocional|atencion-integral-vih/i)
   assert.equal(html.match(/<h1>/g)?.length, 1, url)
   assert(html.includes(`rel="canonical" href="${url}"`), url)
   const description = html.match(/name="description" content="([^"]+)"/)?.[1]
@@ -40,6 +41,10 @@ for (const url of pages) {
   }
 }
 assert(pages.size >= 13)
+const strip = read('/index.html').match(/<nav class="wrap strip".*?<\/nav>/)[0]
+assert.deepEqual([...strip.matchAll(/<h2>(.*?)<\/h2>/g)].map(m => m[1]), ['Clínica de heridas', 'Salud sexual', 'Medicamentos'])
+assert.match(read('/servicios/salud-sexual/index.html'), /id="atencion-vih"[\s\S]*Atención integral del <em>VIH/)
+assert.match(read('/servicios/atencion-integral-vih/index.html'), /url=\/servicios\/salud-sexual\/#atencion-vih/)
 const contact = read('/contacto/index.html')
 assert.match(contact, /<form id="mensaje"[^>]*>[\s\S]*<textarea id="question"[^>]*required/)
 assert.match(contact, /id="review" hidden>[\s\S]*href="https:\/\/wa.me\/573176680394\?text="[\s\S]*href="mailto:serviciocliente@ipsconstruvida.com"/)

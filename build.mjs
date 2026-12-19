@@ -27,6 +27,7 @@ const paths = {
   bandage:
     'M3 13 13 3a3 3 0 0 1 4 0l4 4a3 3 0 0 1 0 4L11 21a3 3 0 0 1-4 0l-4-4a3 3 0 0 1 0-4ZM6 10l8 8m-4-12 8 8M10 12h.1M12 10h.1M12 14h.1M14 12h.1',
   heart: 'M20 13c6-8-3-14-8-7C7-1-2 5 4 13l8 8 8-8ZM6 12h3l2-4 2 8 2-4h3',
+  pill: 'M4 12 12 4a5.66 5.66 0 0 1 8 8l-8 8a5.66 5.66 0 0 1-8-8ZM8 8l8 8',
   ribbon:
     'M7 7c1-6 9-6 10 0 1 4-8 12-11 15l-2-4C9 14 15 7 15 4M9 4c0 2 1 3 3 5m-5-2q-1 2 2 6m6 0 5 5-2 4-6-6',
   shield: 'M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5ZM8 12l3 3 5-6',
@@ -112,7 +113,7 @@ const services = [
     ico: 'heart',
     img: 'orientacion',
     alt: 'Doctora conversando en privado con una paciente',
-    desc: 'Un espacio confidencial para hablar de prevención, pruebas y atención de infecciones de transmisión sexual (ITS).',
+    desc: 'Orientación confidencial sobre prevención, pruebas de infecciones de transmisión sexual (ITS) y atención integral del VIH.',
     title: 'Tu salud sexual, <em>en confianza</em>',
     label: 'Solicitar consulta',
     areas: [
@@ -135,32 +136,6 @@ const services = [
         '¿Puedo consultar sobre prevención del VIH?',
         'Puedes solicitar orientación sobre pruebas, prevención y opciones como la profilaxis previa a la exposición (PrEP).',
       ],
-    ],
-  },
-  {
-    name: 'Atención integral del VIH',
-    url: '/servicios/atencion-integral-vih/',
-    ico: 'ribbon',
-    img: 'equipo',
-    alt: 'Profesional médico escuchando a una paciente',
-    desc: 'Acompañamiento médico y emocional para personas que viven con VIH, con atención individual y confidencial en Bucaramanga.',
-    title: 'Atención integral <em>del VIH</em>',
-    label: 'Solicitar consulta',
-    areas: [
-      [
-        'Consulta de infectología',
-        'Un espacio para revisar tu historia, entender los resultados y conversar sobre tu tratamiento.',
-      ],
-      [
-        'Bienestar emocional',
-        'Orientación en psicología y trabajo social para ti y, si lo decides, para tu red de apoyo.',
-      ],
-      [
-        'Cuidado continuo',
-        'Seguimiento de controles, orientación nutricional y apoyo para mantener tu plan de atención.',
-      ],
-    ],
-    faq: [
       [
         '¿Puedo continuar mi atención si vengo de otra institución?',
         'Consulta los convenios y requisitos de ingreso directamente con la IPS antes de trasladarte.',
@@ -171,8 +146,31 @@ const services = [
       ],
     ],
   },
+  {
+    name: 'Medicamentos',
+    url: '/servicios/medicamentos/',
+    ico: 'pill',
+    img: 'medicamentos',
+    alt: 'Profesional de farmacia revisando la etiqueta de un frasco',
+    desc: 'Consulta con la IPS la disponibilidad, los requisitos y los puntos de entrega de medicamentos en Bucaramanga.',
+    title: 'Orientación sobre <em>medicamentos</em>',
+    areas: [
+      ['Disponibilidad', 'Pregunta si la IPS gestiona el medicamento que buscas y cómo confirmar su disponibilidad.'],
+      ['Documentos', 'Confirma si necesitas fórmula médica, autorización de tu EPS o documento de identidad.'],
+      ['Lugar y horario', 'Antes de desplazarte, verifica con el equipo dónde y cuándo puedes recogerlo.'],
+    ],
+    faq: [
+      ['¿Puedo comprar medicamentos en esta página?', 'No. Esta página ofrece información y canales de contacto. La IPS confirma cada solicitud.'],
+      ['¿Debo enviar mi fórmula por WhatsApp?', 'Evita enviar fotos de fórmulas o datos clínicos. Pregunta al equipo qué canal usar para presentar tus documentos.'],
+    ],
+  },
 ]
-const [wounds, sexual, hiv] = services
+const [wounds, sexual, medicines] = services
+const hiv = {
+  name: 'Atención integral del VIH',
+  url: sexual.url + '#atencion-vih',
+  alt: 'Profesional médico escuchando a una paciente',
+}
 const serviceLinks = services.map((s) => `<a href="${s.url}">${s.name}</a>`).join('')
 const pages = new Map()
 const navigation = [
@@ -240,7 +238,7 @@ ${rowList([
   ['Privacidad', 'Los detalles de tu salud se conversan en consulta, en un espacio de confianza.'],
   [
     'Equipo interdisciplinario',
-    'Medicina, enfermería, psicología y nutrición trabajan juntas según tus necesidades.',
+    'El equipo de medicina, enfermería y nutrición coordina tu atención según tus necesidades.',
   ],
 ])}
 ${link('/nosotros/', 'Conoce nuestra IPS')}</div></section>`
@@ -250,7 +248,7 @@ const slides = [
     'Médica escuchando a una paciente en consulta',
     'Vida &amp; Salud IPS · Bucaramanga',
     'Cuidamos tu salud<br> <em>con sentido humano.</em>',
-    'Atención especializada en clínica de heridas, salud sexual y VIH, con respeto, cercanía y confidencialidad.',
+    'Clínica de heridas, salud sexual y orientación sobre medicamentos en Bucaramanga.',
     '/servicios/',
     'Ver servicios',
   ],
@@ -292,8 +290,8 @@ ${img ? pic(img, alt, false) : ''}</div></section>`
 const page = (url, title, desc, body, img = 'consulta') => pages.set(url, { title, desc, body, img })
 page(
   '/',
-  'IPS Construvida en Bucaramanga | Heridas, salud sexual y VIH',
-  'Conoce los servicios de Construvida en Bucaramanga. Clínica de heridas, salud sexual y atención integral del VIH. Solicita tu cita por teléfono o WhatsApp.',
+  'IPS Construvida | Heridas, salud sexual y medicamentos en Bucaramanga',
+  'Conoce la clínica de heridas, los servicios de salud sexual y la orientación sobre medicamentos de Construvida en Bucaramanga. Contáctanos por teléfono o WhatsApp.',
   hero + strip + advantages + contact + faq() + cta,
 )
 const aboutDesc =
@@ -314,7 +312,7 @@ page(
  ${rowList([
    [
      'Nuestro equipo',
-     'Profesionales de infectología, medicina general, enfermería, trabajo social, nutrición y psicología acompañan al paciente y su familia.',
+     'Profesionales de infectología, medicina general, enfermería, trabajo social y nutrición acompañan al paciente y su familia.',
    ],
    [
      'Visión a 2030',
@@ -342,21 +340,35 @@ page(
     faq() +
     cta,
 )
+const hivBanner = `<section class="wrap split program" id="atencion-vih" aria-labelledby="vih-title">
+  <div>
+    <div class="label">${icon('ribbon')}Programa de salud sexual</div>
+    <h2 id="vih-title">Atención integral del <em>VIH</em></h2>
+    <p>En la consulta de infectología puedes revisar tu tratamiento, resolver dudas y organizar tus controles.</p>
+    <p>Puedes pedir una cita sin indicar el motivo. Los detalles se conversan en privado.</p>
+    ${book('Solicitar consulta')}
+  </div>
+  ${pic('equipo', hiv.alt)}
+</section>`
+const medicineContact = `<a class="btn" href="${wa('Hola, quisiera información sobre el servicio de medicamentos.')}" ${external}>${icon('wa')}Consultar por WhatsApp</a>`
 for (const s of services) {
-  const related =
-    s === wounds
-      ? `<section class="tint"><div class="wrap block split"><div>${intro('De la consulta al control', '¿Cómo es el proceso de atención?')}${link('/productos/?categoria=Heridas', 'Ver insumos para heridas')}</div>${rowList(s.steps)}</div></section>`
-      : `<section class="tint"><div class="wrap block split about">${pic(s === sexual ? hiv.img : sexual.img, 'Consulta privada de orientación')}<div>${intro('Confidencialidad y respeto', s === sexual ? hiv.name : 'Tu privacidad importa', s === sexual ? hiv.desc : 'Tú decides con quién compartir tu información. Puedes pedir una cita sin indicar el diagnóstico ni enviar resultados por mensajería.')}
- ${s === sexual ? link(hiv.url, 'Conocer el programa') : link(sexual.url, 'Ver salud sexual')}</div></div></section>`
+  const primary = s === medicines ? medicineContact : book(s.label)
+  const secondary = s === sexual ? link('#atencion-vih', 'Atención del VIH') : link('/servicios/', 'Otros servicios')
+  const related = s === wounds
+    ? `<section class="tint"><div class="wrap block split"><div>${intro('De la consulta al control', '¿Cómo es el proceso de atención?')}${link('/productos/?categoria=Heridas', 'Ver insumos para heridas')}</div>${rowList(s.steps)}</div></section>`
+    : ''
   page(
     s.url,
     s.name + ' en Bucaramanga',
     s.desc,
-    banner(s.name, s.title, s.desc, s.img, book(s.label) + link('/servicios/', 'Otros servicios'), s.alt) +
-      `<section class="wrap block split"><div>${intro('Líneas de atención', s === wounds ? 'Tipos de heridas que atendemos' : '¿Cómo te acompañamos?', 'El alcance de cada servicio se confirma con la IPS antes de la cita.')}</div>${rowList(s.areas)}</section>` +
+    banner(s.name, s.title, s.desc, s.img, primary + secondary, s.alt) +
+      (s === sexual ? hivBanner : '') +
+      `<section class="wrap block split"><div>${s === medicines
+        ? intro('Antes de ir', '¿Qué necesitas confirmar?', 'La IPS te orienta por teléfono o WhatsApp. Reserva tus datos médicos para un canal privado.')
+        : intro('Líneas de atención', s === wounds ? 'Tipos de heridas que atendemos' : '¿Cómo te acompañamos?', 'El alcance de cada servicio se confirma con la IPS antes de la cita.')}</div>${rowList(s.areas)}</section>` +
       related +
       faq([...s.faq, commonFAQ[1], commonFAQ[2]]) +
-      cta,
+      (s === medicines ? '' : cta),
     s.img,
   )
 }
@@ -481,7 +493,7 @@ const posts = [
       ],
       [
         'Apoyo en consulta',
-        'Además de hablar del tratamiento con el equipo médico, pregunta por el acompañamiento emocional y social que tienes disponible.',
+        'Pregunta al equipo médico cómo organizar tus controles y qué información puedes compartir con quien te acompaña.',
       ],
       [
         'Organizar los controles',
@@ -527,7 +539,7 @@ const contactForm = `<form id="mensaje" aria-label="Contacto" hidden>
         <select id="reason" required>
           <option value="">Elige un motivo</option>
           <option>Citas</option><option>Horarios</option><option>Convenios</option><option>Tarifas</option>
-          <option>Productos</option><option>Información</option><option>Sugerencias</option>
+          <option>Medicamentos</option><option>Productos</option><option>Información</option><option>Sugerencias</option>
         </select>
       </label>
     </div>
@@ -649,7 +661,7 @@ for (const [url, { title, desc, body, img }] of pages) {
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>
 <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=5"><script defer src="/site.js?v=5"></script>
+<link rel="stylesheet" href="/site.css?v=6"><script defer src="/site.js?v=6"></script>
 </head><body>${header(url)}<main id="contenido">${body}</main>${footer}${url === '/contacto/' ? '' : floating}${assistance}</body></html>`,
   )
 }
@@ -658,4 +670,9 @@ writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...pages.keys()].map((url) => `<url><loc>${origin + url}</loc></url>`).join('')}</urlset>`,
 )
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`)
+const previous = 'dist/servicios/atencion-integral-vih'
+mkdirSync(previous, { recursive: true })
+writeFileSync(previous + '/index.html', `<!doctype html><html lang="es-CO"><meta charset="utf-8">
+<meta http-equiv="refresh" content="0;url=${hiv.url}"><link rel="canonical" href="${origin + sexual.url}">
+<title>${hiv.name}</title><a href="${hiv.url}">${hiv.name}</a></html>`)
 console.log(`${pages.size} páginas generadas para ${origin}`)
