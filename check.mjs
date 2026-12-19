@@ -46,6 +46,16 @@ assert.deepEqual([...strip.matchAll(/<h2>(.*?)<\/h2>/g)].map(m => m[1]), ['Clín
 assert.match(read('/servicios/salud-sexual/index.html'), /id="atencion-vih"[\s\S]*Atención integral del <em>VIH/)
 assert.match(read('/servicios/atencion-integral-vih/index.html'), /url=\/servicios\/salud-sexual\/#atencion-vih/)
 const contact = read('/contacto/index.html')
+for (const path of ['/', '/contacto/', '/servicios/']) {
+  const html = read(path + 'index.html')
+  const topics = html.match(/<div class="topics">(.*?)<\/div>/)[1]
+  assert.match(topics, /Medicamentos/)
+  assert.match(topics, /Salud sexual/)
+  assert.doesNotMatch(topics, /VIH/)
+  assert.match(html, /<summary>¿Cómo consulto si hay un medicamento disponible\?/)
+}
+assert.match(read('/servicios/salud-sexual/index.html'), /<summary>[^<]*VIH en Salud sexual\?<\/summary><p>.*href="#atencion-vih"/)
+assert.match(read('/servicios/medicamentos/index.html'), /<summary>¿Qué documentos necesito para retirar un medicamento\?/)
 assert.match(contact, /<form id="mensaje"[^>]*>[\s\S]*<textarea id="question"[^>]*required/)
 assert.match(contact, /id="review" hidden>[\s\S]*href="https:\/\/wa.me\/573176680394\?text="[\s\S]*href="mailto:serviciocliente@ipsconstruvida.com"/)
 assert.equal(contact.match(/aria-controls="chat"/g)?.length, 1)

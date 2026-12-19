@@ -129,6 +129,10 @@ const services = [
     ],
     faq: [
       [
+        '¿Qué incluye la atención del VIH en Salud sexual?',
+        'El <a href="#atencion-vih"><u>programa de atención integral del VIH</u></a> incluye consulta de infectología y seguimiento. Puedes pedir una cita sin explicar el motivo por chat.',
+      ],
+      [
         '¿Puedo pedir una cita sin explicar el motivo?',
         'Sí. Usa el mensaje general de solicitud y reserva los detalles personales para la consulta.',
       ],
@@ -160,8 +164,24 @@ const services = [
       ['Lugar y horario', 'Antes de desplazarte, verifica con el equipo dónde y cuándo puedes recogerlo.'],
     ],
     faq: [
-      ['¿Puedo comprar medicamentos en esta página?', 'No. Esta página ofrece información y canales de contacto. La IPS confirma cada solicitud.'],
+      [
+        '¿Cómo consulto si hay un medicamento disponible?',
+        `Llama al ${phone} o escribe por WhatsApp para confirmar si la IPS gestiona el medicamento y si está disponible. La web no muestra inventario en tiempo real.`,
+      ],
+      [
+        '¿Dónde y cuándo puedo recoger mis medicamentos?',
+        'Confirma con la IPS el punto de entrega, la fecha y el horario antes de desplazarte. Pregunta si tu pedido ya está listo.',
+      ],
+      [
+        '¿Qué documentos necesito para retirar un medicamento?',
+        'Pregunta a la IPS si debes presentar tu documento de identidad, la fórmula médica o una autorización de tu EPS.',
+      ],
       ['¿Debo enviar mi fórmula por WhatsApp?', 'Evita enviar fotos de fórmulas o datos clínicos. Pregunta al equipo qué canal usar para presentar tus documentos.'],
+      [
+        '¿Mi EPS cubre el medicamento?',
+        'Consulta la cobertura y las autorizaciones con tu EPS. La IPS puede orientarte sobre el trámite y los posibles costos.',
+      ],
+      ['¿Puedo comprar medicamentos en esta página?', 'No. La web ofrece orientación y canales de contacto. No procesa pedidos ni pagos.'],
     ],
   },
 ]
@@ -221,6 +241,11 @@ const commonFAQ = [
     'Los convenios pueden variar según el servicio. Consulta con la IPS la cobertura de tu entidad y las opciones de atención particular.',
   ],
   ['¿Dónde están ubicados?', `Estamos en la ${address}. Confirma el horario antes de desplazarte.`],
+  [
+    '¿Cómo pido una cita de Salud sexual?',
+    `Puedes pedir una cita sin indicar el motivo. En <a href="${sexual.url}"><u>Salud sexual</u></a> encontrarás orientación sobre prevención, pruebas de ITS y atención integral del VIH.`,
+  ],
+  ...medicines.faq.slice(0, 2),
 ]
 const faq = (questions = commonFAQ) =>
   `<section class="wrap block split faq" id="preguntas"><div>${intro('Resolvemos tus dudas', 'Preguntas frecuentes')}${link('/contacto/#mensaje', 'Contactar a la IPS')}</div><div>${questions.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`
@@ -367,7 +392,7 @@ for (const s of services) {
         ? intro('Antes de ir', '¿Qué necesitas confirmar?', 'La IPS te orienta por teléfono o WhatsApp. Reserva tus datos médicos para un canal privado.')
         : intro('Líneas de atención', s === wounds ? 'Tipos de heridas que atendemos' : '¿Cómo te acompañamos?', 'El alcance de cada servicio se confirma con la IPS antes de la cita.')}</div>${rowList(s.areas)}</section>` +
       related +
-      faq([...s.faq, commonFAQ[1], commonFAQ[2]]) +
+      faq(s === medicines ? s.faq : [...s.faq, commonFAQ[1], commonFAQ[2]]) +
       (s === medicines ? '' : cta),
     s.img,
   )
@@ -600,7 +625,7 @@ const assistance = `<dialog aria-labelledby="booking">
 <aside id="chat" aria-label="Asistente virtual" hidden>
 <div class="chat-top">${icon('chat')}<div><b>Asistente Vida &amp; Salud</b><small>Respuestas automáticas</small></div><button aria-label="Cerrar chat">${icon('close')}</button></div>
 <div class="talk" role="log"><p>¡Hola! ¿En qué te puedo orientar? Evita compartir datos personales o médicos.</p></div>
-<div class="topics">${['Citas', 'Servicios', 'Ubicación', 'Horarios', 'EPS', 'Productos'].map((t) => `<button>${t}</button>`).join('')}</div>
+<div class="topics">${['Servicios', 'Citas', 'Medicamentos', 'Salud sexual', 'Ubicación', 'Horarios', 'EPS', 'Productos'].map((t) => `<button>${t}</button>`).join('')}</div>
 <form><input type="text" maxlength="120" autocomplete="off" aria-label="Tu pregunta" placeholder="Escribe una pregunta…" required><button aria-label="Enviar pregunta">${icon('arrow')}</button></form></aside>`
 cpSync('public', 'dist', { recursive: true })
 for (const [url, { title, desc, body, img }] of pages) {
@@ -661,7 +686,7 @@ for (const [url, { title, desc, body, img }] of pages) {
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>
 <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=6"><script defer src="/site.js?v=6"></script>
+<link rel="stylesheet" href="/site.css?v=6"><script defer src="/site.js?v=7"></script>
 </head><body>${header(url)}<main id="contenido">${body}</main>${footer}${url === '/contacto/' ? '' : floating}${assistance}</body></html>`,
   )
 }
