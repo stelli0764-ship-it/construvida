@@ -123,7 +123,36 @@ if (filters.length) {
   if (search) search.oninput = refresh
   refresh()
 }
+const medicineUrl = '/servicios/medicamentos/'
+const sexualUrl = '/servicios/salud-sexual/'
+const medicineAnswers = [
+  [/^formula$|foto|adjunt|compart|(?:envi|mand|whatsapp).*?(?:formula|receta|document)|(?:formula|receta).*whatsapp/, 'Evita enviar fotos de la fórmula o datos clínicos por chat. Pregunta a la IPS por el canal para presentar tus documentos.'],
+  [/document|llevar|requisito|present|formula|receta|autorizacion|papel|que necesito/, 'Confirma con la IPS si debes presentar identificación, fórmula médica o autorización de tu EPS.'],
+  [/domicilio|envio/, 'La web no gestiona envíos. Pregunta a la IPS qué opciones de entrega hay para tu medicamento.'],
+  [/eps|cubr|cobert|precio|cost|valor|pago|cuanto/, 'Consulta la cobertura y las autorizaciones con tu EPS. Pregunta a la IPS por el trámite y los posibles costos.'],
+  [/compra|venta|venden|en linea/, 'Esta web no procesa compras ni pagos. Consulta directamente con la IPS cómo obtener tu medicamento.'],
+  [/cuando|lugar|punto|entreg|recog|reclam|retir|horario|direccion|pedido/, 'Antes de ir, confirma con la IPS si tu medicamento está listo y pregunta por el punto de entrega, la fecha y el horario.'],
+  [/disponi|tienen|hay|existencia|stock|inventario/, 'La web no muestra inventario en tiempo real. Llama al 317 668 0394 o escribe a la IPS por WhatsApp para confirmar disponibilidad.'],
+]
 const answers = [
+  [
+    /\b(vih|vhi|hiv|sida)\b|infectologia/,
+    'En Salud sexual puedes consultar sobre prevención, pruebas y seguimiento del VIH. Pide tu cita sin explicar el motivo por chat.',
+    'Atención del VIH en Salud sexual',
+    sexualUrl + '#atencion-vih',
+  ],
+  [
+    /cita privada|sin (explicar|decir|indicar|contar)|confidencial|enviar.*resultado/,
+    'Puedes solicitar una cita sin explicar el motivo. Reserva tus resultados y datos clínicos para la consulta.',
+    'Ver salud sexual',
+    sexualUrl,
+  ],
+  [
+    /sexual|\b(its|ets|prep)\b|prevencion|prueba/,
+    'En Salud sexual puedes consultar en privado sobre prevención, pruebas de ITS y atención integral del VIH.',
+    'Ver salud sexual',
+    sexualUrl,
+  ],
   [
     /cita|agend|reserv|turno|valoraci|cancel|reprogram/,
     'Solicita o cambia tu cita por WhatsApp o al 317 668 0394. Espera la confirmación del equipo.',
@@ -149,12 +178,6 @@ const answers = [
     '/contacto/',
   ],
   [
-    /medicamento|farmac|medicinas\b|dispensaci/,
-    'Para consultar disponibilidad, documentos y puntos de entrega, comunícate con la IPS. Evita enviar fórmulas por el chat.',
-    'Ver medicamentos',
-    '/servicios/medicamentos/',
-  ],
-  [
     /product|catalog|gasas|insumo|venda/,
     'El catálogo es ilustrativo. Consulta disponibilidad directamente con la IPS.',
     'Explorar productos',
@@ -165,18 +188,6 @@ const answers = [
     'La clínica de heridas ofrece valoración y seguimiento de heridas posquirúrgicas, crónicas y úlceras.',
     'Clínica de heridas',
     '/servicios/clinica-de-heridas/',
-  ],
-  [
-    /\b(vih|vhi|sida)\b/,
-    'En Salud sexual encontrarás atención integral del VIH, con consulta de infectología y seguimiento médico. Puedes pedir cita sin indicar el motivo.',
-    'Ver atención del VIH',
-    '/servicios/salud-sexual/#atencion-vih',
-  ],
-  [
-    /sexual|\bits\b|prevencion|prueba/,
-    'Puedes consultar en privado sobre prevención, pruebas y atención de ITS.',
-    'Ver salud sexual',
-    '/servicios/salud-sexual/',
   ],
   [
     /servicio|especialidad|atienden/,
@@ -196,14 +207,46 @@ const answers = [
   ],
 ]
 const talk = $('.talk')
-function reply(text) {
-  const question = text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
-  const [, message, label, href] = answers.find(([regex]) => regex.test(question)) || [
-    null,
+const topics = $('.topics')
+const mainTopics = all('.topics button').map(button => button.textContent)
+const followUps = {
+  '/servicios/': ['Clínica de heridas', 'Salud sexual', 'Medicamentos'],
+  [sexualUrl]: ['Atención del VIH', 'Pruebas de ITS', 'Cita privada'],
+  [medicineUrl]: ['Disponibilidad', 'Documentos', 'Entrega', 'Fórmula', 'EPS y costos', 'Compra en línea'],
+}
+let topic = ''
+function showTopics(url = '') {
+  const next = url.split('#')[0]
+  if (next === topic) return
+  topic = next
+  const options = followUps[topic] ? [...followUps[topic], 'Volver'] : mainTopics
+  const refocus = topics.contains(document.activeElement)
+  topics.replaceChildren(...options.map(label => {
+    const button = document.createElement('button')
+    button.textContent = label
+    return button
+  }))
+  topics.scrollLeft = 0
+  if (refocus) topics.firstElementChild.focus({ preventScroll: true })
+}
+function answer(question) {
+  const match = answers.find(([regex]) => regex.test(question))
+  if (match?.[3]?.startsWith(sexualUrl)) return match.slice(1)
+  const medicine = /medicamento|farmac|medicinas?\b|dispensaci|formulas?\b|receta|pastilla|punto de entrega/.test(question)
+  const detail = medicineAnswers.find(([regex]) => regex.test(question))
+  if (medicine || (topic === medicineUrl && detail && !/\bcitas?\b|herida|producto|insumo/.test(question))) {
+    const message = detail?.[1] || '¿Qué necesitas saber sobre medicamentos? Elige una pregunta o consulta con la IPS por teléfono o WhatsApp.'
+    return [message, 'Ver medicamentos', medicineUrl]
+  }
+  return match?.slice(1) || [
     'Solo respondo dudas generales. Para una consulta personal, habla con la IPS.',
     'Contactar',
     '/contacto/',
   ]
+}
+function reply(text) {
+  const question = text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+  const [message, label, href] = answer(question)
   const user = document.createElement('p'),
     bot = document.createElement('p')
   user.className = 'user'
@@ -216,6 +259,7 @@ function reply(text) {
     bot.append(link)
   }
   talk.append(user, bot)
+  showTopics(href)
   talk.scrollTop = talk.scrollHeight
 }
 $('#chat form').onsubmit = (e) => {
@@ -224,7 +268,12 @@ $('#chat form').onsubmit = (e) => {
   if (input.value.trim()) reply(input.value.trim())
   input.value = ''
 }
-for (const button of all('.topics button')) button.onclick = () => reply(button.textContent)
+topics.onclick = (event) => {
+  if (event.target.tagName !== 'BUTTON') return
+  const label = event.target.textContent
+  if (label === 'Volver') showTopics()
+  else reply(label)
+}
 $('.chat-top button').onclick = () => {
   toggle(chat, false)
   chat.focus()
